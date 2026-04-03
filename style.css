@@ -1,0 +1,396 @@
+/* GLOBAL */
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0d1b2a;
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  background: #1b263b;
+  padding: 15px;
+}
+.navbar a {
+  margin: 10px;
+  cursor: pointer;
+}
+
+/* PAGE */
+.page { display: none; padding: 20px; }
+.page.active { display: block; }
+
+/* CARDS */
+.cards {
+  display: flex;
+  gap: 10px;
+}
+.card {
+  flex: 1;
+  background: #1b263b;
+  padding: 20px;
+}
+.income { border-left: 5px solid green; }
+.expense { border-left: 5px solid red; }
+
+/* CHARTS */
+/* 🔥 CHART SECTION WRAPPER */
+.charts-container {
+  display: flex;
+  flex-direction: row;   /* ✅ Left-Right force */
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: nowrap;     /* ❌ wrap band */
+}
+
+/* 💎 INDIVIDUAL CHART CARD */
+.chart-box {
+  flex: 1;
+  min-width: 450px;
+  height: 480px;
+  background: linear-gradient(145deg, #1b263b, #0d1b2a);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  position: relative;
+  transition: 0.3s;
+}
+
+/* ✨ HOVER EFFECT */
+.chart-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,255,204,0.2);
+}
+
+/* 📊 CHART TITLE */
+.chart-title {
+  color: #ccc;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* 📈 CANVAS FIX SIZE */
+.chart-box canvas {
+  width: 100% !important;
+  height: 460px !important;
+}
+
+/* 🌟 GLOW BORDER EFFECT */
+.chart-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 1px;
+   pointer-events: none;
+  background: linear-gradient(45deg, #00ffcc, transparent, #4cafef);
+  -webkit-mask: 
+    linear-gradient(#000 0 0) content-box, 
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 900px) {
+  .charts-container {
+    flex-direction: column;
+  }
+
+  .chart-box {
+  width: 50%;            /* ✅ dono half-half */
+  /* height: 900px; */
+  background: linear-gradient(145deg, #1b263b, #0d1b2a);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+}
+
+/* TABLE */
+table {
+  width: 50%;
+  margin-top: 20px;
+}
+td, th {
+  padding: 10px;
+}
+
+/* ACCOUNT */
+
+.account {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  padding: 15px 20px;
+  margin: 10px 0;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+  border-left: 5px solid #00aaff;
+}
+/* Total Balance */
+.total-balance {
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Add Account */
+.add-account {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add-account input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
+.add-account button {
+  background: #00c896;
+  border: none;
+  padding: 10px;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-account button:hover {
+  background: #00a67d;
+}
+
+/* Account Card */
+.account {
+  background: #1b263b;
+  padding: 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+}
+
+.account:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 12px #00c896;
+}
+
+/* Buttons */
+.actions button {
+  margin-left: 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit {
+  background: rgb(222, 161, 219);
+}
+
+.delete {
+  background: red;
+  color: white;
+}
+
+/* Transfer Box */
+.transfer-box {
+  margin-top: 25px;
+  background: #243447;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.transfer-box select,
+.transfer-box input {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 6px;
+  border: none;
+}
+
+.transfer-box button {
+  background: #0072ff;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.transfer-box button:hover {
+  background: #005edb;
+}
+/* Hover Effect */
+.account:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* DARK MODE */
+body.dark {
+  background: #000;
+}
+/* FORM BOX */
+.form-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 15px;
+}
+
+/* INPUTS */
+.form-box input,
+.form-box select {
+  padding: 20px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background: #0d1b2a;
+  color: rgb(226, 222, 222);
+}
+
+/* BUTTON */
+.btn-add {
+  background: linear-gradient(45deg, #00ff88, #00aaff);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: black;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn-add:hover {
+  transform: scale(1.05);
+}
+
+/* FILTER */
+.filter-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* SEARCH */
+#search {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #1b263b;
+  color: white;
+}
+
+/* TABLE */
+.table-box {
+  overflow-x: auto;
+  background: rgba(255,255,255,0.05);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  padding: 10px;
+  color: #00ff88;
+}
+
+td {
+  padding: 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ROW HOVER */
+tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+/* BUTTONS */
+table button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+table button:first-child {
+  background: #ffaa00;
+}
+
+table button:last-child {
+  background: #ff4d4d;
+}
+/* Settings Box */
+#settings {
+  background: #1b263b;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Each Setting Row */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0;
+  padding: 10px;
+  background: #243447;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.setting-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 8px #00c896;
+}
+
+.setting-item label {
+  font-size: 16px;
+}
+
+/* Buttons */
+.setting-item button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #00c896;
+  color: white;
+  cursor: pointer;
+}
+
+.setting-item select {
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .cards, .charts { flex-direction: column; }
+}

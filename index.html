@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Finance Dashboard</title>
+     <link rel="stylesheet" href="style.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="app">
+
+<header class="navbar">
+  <h2>💰Finance-Dashboard</h2>
+  <nav>
+    <a onclick="showPage('dashboard')">Dashboard</a>
+    <a onclick="showPage('transactions')">Transactions</a>
+    <a onclick="showPage('accounts')">Accounts</a>
+    <a onclick="showPage('settings')">Settings</a>
+  </nav>
+</header>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <div class="cards">
+    <div class="card">Balance: $<span id="balance">0</span></div>
+    <div class="card income">Income: $<span id="income">0</span></div>
+    <div class="card expense">Expense: $<span id="expense">0</span></div>
+  </div>
+
+ <div class="charts-container">
+  <div class="chart-box">
+    <canvas id="lineChart"></canvas>
+  </div>
+
+  <div class="chart-box">
+    <canvas id="pieChart"></canvas>
+  </div>
+</div>
+</section>
+
+<!-- TRANSACTIONS -->
+<section id="transactions" class="page">
+  <h2>Add Transaction</h2>
+
+  <input id="desc" placeholder="Description">
+  <input id="amount" type="number" placeholder="Amount">
+
+  <select id="type">
+    <option value="income">Income</option>
+    <option value="expense">Expense</option>
+  </select>
+
+  <!-- CATEGORY -->
+  <select id="category">
+    <option value="Food">Food 🍔</option>
+    <option value="Travel">Travel 🚗</option>
+    <option value="Bills">Bills 💡</option>
+    <option value="Shopping">Shopping 🛒</option>
+  </select>
+
+  <button onclick="addTransaction()">Add</button>
+
+  <!-- FILTER + EXPORT -->
+  <br><br>
+  <select onchange="filterData(this.value)">
+    <option value="all">All</option>
+    <option value="today">Today</option>
+    <option value="week">This Week</option>
+    <option value="month">This Month</option>
+  </select>
+
+  <button onclick="exportCSV()">⬇ Export CSV</button>
+
+  <input id="search" placeholder="Search..." onkeyup="render()">
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Amount</th>
+        <th>Type</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+</section>
+<!----Analytics-->
+<section id="dashboard" class="page active">
+  <div class="cards">
+    <div class="card">Balance: $<span id="balance">0</span></div>
+    <div class="card income">Income: $<span id="income">0</span></div>
+    <div class="card expense">Expense: $<span id="expense">0</span></div>
+  </div>
+
+  <!-- NEW ANALYTICS -->
+  <div class="cards">
+    <div class="card">Total Tx: <span id="totalTx">0</span></div>
+    <div class="card">Highest Expense: $<span id="maxExp">0</span></div>
+    <div class="card">Avg Spend: $<span id="avgExp">0</span></div>
+  </div>
+
+</section>
+
+<!-- ACCOUNTS -->
+
+<section id="accounts" class="page">
+  <h2>💼 Accounts Dashboard</h2>
+  <div class="account">💳 Credit Card - $2000</div>
+  <div class="account">🏦 Bank - $5000</div>
+
+  <!-- Total Balance -->
+  <div class="total-balance">
+    💰 Total Balance: $<span id="totalBalance">0</span>
+  </div>
+
+  <!-- Add Account -->
+  <div class="add-account">
+    <input type="text" id="accName" placeholder="Account Name">
+    <input type="number" id="accBalance" placeholder="Balance">
+    <button onclick="addAccount()">➕ Add</button>
+  </div>
+
+  <!-- Accounts List -->
+  <div id="accountList"></div>
+
+  <!-- Transfer Money -->
+  <div class="transfer-box">
+    <h3>💸 Transfer Money</h3>
+    <select id="fromAcc"></select>
+    <select id="toAcc"></select>
+    <input type="number" id="amount" placeholder="Amount">
+    <button onclick="transferMoney()">Transfer</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <h2>⚙️ Settings</h2>
+
+  <!-- Dark Mode -->
+  <div class="setting-item">
+    <label>🌙 Dark Mode</label>
+    <button onclick="toggleDark()">Toggle</button>
+  </div>
+
+  <!-- Theme Color -->
+  <div class="setting-item">
+    <label>🎨 Theme Color</label>
+    <select onchange="changeTheme(this.value)">
+      <option value="#00c896">Green</option>
+      <option value="#0072ff">Blue</option>
+      <option value="#ff6b6b">Red</option>
+      <option value="#f39c12">Orange</option>
+    </select>
+  </div>
+
+  <!-- Currency -->
+  <div class="setting-item">
+    <label>💱 Currency</label>
+    <select onchange="changeCurrency(this.value)">
+      <option value="$">USD ($)</option>
+      <option value="₹">INR (₹)</option>
+      <option value="€">EUR (€)</option>
+    </select>
+  </div>
+
+  <!-- Notifications -->
+  <div class="setting-item">
+    <label>🔔 Notifications</label>
+    <input type="checkbox" onchange="toggleNotification(this.checked)">
+  </div>
+
+  <!-- Layout -->
+  <div class="setting-item">
+    <label>📊 Layout</label>
+    <button onclick="toggleLayout()">Toggle Compact</button>
+  </div>
+
+  <!-- Reset -->
+  <div class="setting-item">
+    <label>🧹 Reset Data</label>
+    <button onclick="resetData()">Reset</button>
+  </div>
+</section>
+
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
